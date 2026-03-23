@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 5 Math · Georgia Milestones Practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+:root {
+  --blue-dark:#1A3A6B; --blue-mid:#2563A8; --blue-light:#D6E4F7;
+  --gold:#C8860A; --gold-lt:#FEF3CC;
+  --green:#1A6B3A; --green-lt:#D6F0E0;
+  --orange:#B85C00; --orange-lt:#FDE9D4;
+  --purple:#5B2D8E; --purple-lt:#EDE3F7;
+  --gray-bg:#F4F6FA; --gray-mid:#D0D5DD; --gray-text:#3A3A4A;
+  --white:#FFFFFF; --shadow:0 4px 24px rgba(26,58,107,0.10); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--gray-bg);color:var(--gray-text);min-height:100vh;}
+
+/* SCREENS */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* LOGIN */
+.login-outer{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1A3A6B 0%,#2563A8 60%,#1A6B3A 100%);}
+.login-card{background:white;border-radius:24px;padding:52px 48px 44px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.22);text-align:center;}
+.login-badge{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--blue-dark);margin-bottom:20px;font-size:2rem;}
+.login-card h1{font-size:1.55rem;font-weight:900;color:var(--blue-dark);margin-bottom:4px;}
+.login-card p{font-size:.93rem;color:#666;margin-bottom:32px;}
+.form-group{text-align:left;margin-bottom:18px;}
+.form-group label{display:block;font-weight:800;font-size:.88rem;color:var(--blue-dark);margin-bottom:6px;}
+.form-group input,.form-group select{width:100%;padding:12px 16px;border:2px solid var(--gray-mid);border-radius:10px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:600;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue-mid);}
+.btn-start{width:100%;padding:14px;background:var(--blue-dark);color:white;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:900;cursor:pointer;margin-top:8px;}
+.btn-start:hover{background:var(--blue-mid);}
+.login-note{font-size:.78rem;color:#999;margin-top:18px;}
+
+/* TOP BAR */
+.topbar{background:var(--blue-dark);color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.18);}
+.topbar-title{font-size:1.05rem;font-weight:900;}
+.topbar-sub{font-size:.78rem;opacity:.75;}
+.topbar-info{text-align:right;font-size:.82rem;opacity:.85;}
+.topbar-info strong{display:block;font-size:1rem;opacity:1;}
+.progress-wrap{background:rgba(255,255,255,0.15);border-radius:20px;height:8px;width:180px;overflow:hidden;margin-top:4px;}
+.progress-fill{background:#7DCFFF;height:100%;border-radius:20px;transition:width .4s ease;}
+
+/* QUESTION */
+.q-outer{max-width:860px;margin:0 auto;padding:32px 20px 80px;}
+.q-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center;}
+.q-tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;}
+.tag-NR{background:var(--blue-light);color:var(--blue-dark);}
+.tag-PAR{background:var(--purple-lt);color:var(--purple);}
+.tag-MDR{background:var(--gold-lt);color:var(--gold);}
+.tag-GSR{background:var(--orange-lt);color:var(--orange);}
+.tag-dok1{background:var(--green-lt);color:var(--green);}
+.tag-dok2{background:var(--blue-light);color:var(--blue-mid);}
+.tag-dok3{background:var(--orange-lt);color:var(--orange);}
+.q-number{margin-left:auto;font-size:.85rem;color:#888;font-weight:700;}
+.q-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px 36px;margin-bottom:20px;}
+.q-type-label{font-size:.75rem;font-weight:800;color:#aaa;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.q-stem{font-size:1.12rem;font-weight:700;line-height:1.6;color:var(--gray-text);margin-bottom:26px;}
+.q-stem em{font-style:italic;color:var(--blue-mid);}
+
+/* CHOICES */
+.choices{display:flex;flex-direction:column;gap:10px;}
+.choice-btn{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:10px;border:2px solid var(--gray-mid);background:white;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:600;transition:border-color .15s,background .15s;}
+.choice-btn:hover{border-color:var(--blue-mid);background:var(--blue-light);}
+.choice-btn.selected{border-color:var(--blue-mid);background:var(--blue-light);}
+.choice-letter{min-width:30px;height:30px;border-radius:50%;background:var(--gray-mid);color:white;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;flex-shrink:0;}
+.choice-btn.selected .choice-letter{background:var(--blue-mid);}
+.multi-hint{font-size:.82rem;color:#888;margin-bottom:14px;font-style:italic;}
+.choice-check{width:20px;height:20px;border-radius:5px;border:2px solid var(--gray-mid);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.choice-btn.selected .choice-check{background:var(--blue-mid);border-color:var(--blue-mid);}
+.choice-btn.selected .choice-check::after{content:"✓";color:white;font-weight:900;font-size:.85rem;}
+
+/* DRAG DROP */
+.dd-container{display:flex;gap:24px;flex-wrap:wrap;}
+.dd-bank{flex:1;min-width:200px;background:var(--gray-bg);border:2px dashed var(--gray-mid);border-radius:12px;padding:16px;}
+.dd-bank h4{font-size:.82rem;font-weight:800;color:#888;text-transform:uppercase;margin-bottom:10px;}
+.dd-targets{flex:2;min-width:240px;display:flex;flex-direction:column;gap:10px;}
+.dd-target-row{display:flex;align-items:center;gap:10px;}
+.dd-label{font-weight:700;font-size:.95rem;min-width:140px;}
+.dd-zone{flex:1;min-height:44px;border:2px dashed var(--gray-mid);border-radius:8px;background:white;display:flex;align-items:center;padding:4px 8px;gap:6px;flex-wrap:wrap;transition:border-color .15s,background .15s;}
+.dd-zone.over{border-color:var(--blue-mid);background:var(--blue-light);}
+.drag-chip{padding:5px 12px;border-radius:20px;background:var(--blue-dark);color:white;font-weight:800;font-size:.85rem;cursor:grab;user-select:none;display:inline-flex;align-items:center;margin:2px;}
+.drag-chip.in-zone{background:var(--blue-mid);}
+
+/* VOCAB FLAG */
+.vocab-flag-row{display:flex;align-items:center;gap:10px;background:var(--gold-lt);border:2px solid #e6c05a;border-radius:10px;padding:12px 16px;margin-bottom:20px;cursor:pointer;}
+.vocab-flag-row.flagged{background:#fde68a;border-color:var(--gold);}
+.flag-icon{font-size:1.3rem;}
+.flag-text{font-size:.9rem;font-weight:700;color:var(--gold);flex:1;}
+.flag-checkbox{width:22px;height:22px;border-radius:5px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.vocab-flag-row.flagged .flag-checkbox{background:var(--gold);}
+.vocab-flag-row.flagged .flag-checkbox::after{content:"✓";color:white;font-weight:900;font-size:.9rem;}
+
+/* CONTROLS */
+.q-controls{display:flex;gap:12px;justify-content:flex-end;margin-top:8px;}
+.btn{padding:12px 28px;border-radius:10px;border:none;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;}
+.btn-primary{background:var(--blue-dark);color:white;}
+.btn-primary:hover{background:var(--blue-mid);}
+.btn-submit{background:var(--green);color:white;}
+.btn-submit:hover{background:#145c30;}
+
+/* RESULTS */
+.results-outer{max-width:780px;margin:0 auto;padding:32px 20px 80px;}
+.results-card{background:white;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:24px;}
+.results-header{padding:32px 36px 24px;background:var(--blue-dark);color:white;text-align:center;}
+.results-header h2{font-size:1.6rem;font-weight:900;}
+.student-name{font-size:1.05rem;opacity:.8;margin-top:4px;}
+.score-big{font-size:4rem;font-weight:900;font-family:'Space Mono',monospace;margin:18px 0 4px;}
+.level-badge{display:inline-block;padding:6px 22px;border-radius:20px;font-size:1rem;font-weight:800;border:2px solid rgba(255,255,255,0.4);}
+.results-body{padding:28px 36px;}
+.domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.domain-tile{border-radius:12px;padding:16px;text-align:center;}
+.d-name{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+.d-score{font-size:2rem;font-weight:900;font-family:'Space Mono',monospace;}
+.d-label{font-size:.78rem;opacity:.7;}
+.vocab-summary{background:var(--gold-lt);border:2px solid #e6c05a;border-radius:12px;padding:18px 20px;margin-bottom:20px;}
+.vocab-summary h4{color:var(--gold);font-weight:900;margin-bottom:8px;}
+.ald-box{background:var(--gray-bg);border-radius:12px;padding:18px 20px;margin-bottom:20px;}
+.ald-box h4{font-weight:900;margin-bottom:8px;color:var(--blue-dark);}
+.ald-box p{font-size:.9rem;line-height:1.6;}
+.submit-status{text-align:center;font-size:.9rem;margin-top:16px;font-weight:700;}
+.submit-status.success{color:var(--green);}
+.submit-status.error{color:#C0392B;}
+.btn-retake{background:var(--blue-dark);color:white;margin-top:8px;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="screen-login" class="screen active">
+  <div class="login-outer">
+    <div class="login-card">
+      <div class="login-badge">&#127891;</div>
+      <h1>Grade 5 Math Practice</h1>
+      <p>Georgia Milestones EOG Simulation<br>Enter your information to begin.</p>
+      <div class="form-group">
+        <label for="inp-name">First &amp; Last Name</label>
+        <input type="text" id="inp-name" placeholder="e.g., Jordan Smith" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="inp-period">Class Period</label>
+        <select id="inp-period">
+          <option value="">-- Select Period --</option>
+          <option>Period 1</option><option>Period 2</option><option>Period 3</option>
+          <option>Period 4</option><option>Period 5</option><option>Period 6</option>
+          <option>Period 7</option><option>Period 8</option>
+        </select>
+      </div>
+      <button class="btn-start" id="btn-start-login">Begin Practice</button>
+      <p class="login-note">Your results will be submitted to your teacher when you finish.</p>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTIONS -->
+<div id="screen-questions" class="screen">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Grade 5 Math &middot; Georgia Milestones Practice</div>
+      <div class="topbar-sub" id="tb-student"></div>
+    </div>
+    <div>
+      <div class="topbar-info">
+        <strong id="tb-qnum">Question 1 of 20</strong>
+        Progress
+        <div class="progress-wrap"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="q-outer">
+    <div class="q-meta">
+      <span class="q-tag" id="q-domain-tag"></span>
+      <span class="q-tag" id="q-dok-tag"></span>
+      <span class="q-number" id="q-num-label"></span>
+    </div>
+    <div class="q-card">
+      <div class="q-type-label" id="q-type-label"></div>
+      <div class="q-stem" id="q-stem"></div>
+      <div id="q-answer-area"></div>
+    </div>
+    <div class="vocab-flag-row" id="vocab-flag-row">
+      <span class="flag-icon">&#128681;</span>
+      <span class="flag-text">A vocabulary word on this item was confusing to me</span>
+      <div class="flag-checkbox" id="flag-checkbox"></div>
+    </div>
+    <div class="q-controls">
+      <button class="btn btn-primary" id="btn-next">Next &rarr;</button>
+      <button class="btn btn-submit" id="btn-submit" style="display:none">Submit Results</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results" class="screen">
+  <div class="results-outer">
+    <div class="results-card">
+      <div class="results-header">
+        <h2>Practice Complete!</h2>
+        <div class="student-name" id="res-name"></div>
+        <div class="score-big" id="res-score"></div>
+        <div class="level-badge" id="res-level"></div>
+      </div>
+      <div class="results-body">
+        <div class="domain-grid" id="domain-grid"></div>
+        <div class="vocab-summary" id="vocab-summary"></div>
+        <div class="ald-box" id="ald-box"></div>
+        <div style="text-align:center"><button class="btn btn-retake" id="btn-retake">Try Again</button></div>
+        <div class="submit-status" id="submit-status"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBugLyixQPhUenDpkYjujBuA4s8q74Tk2I2DCbR6ehaOevB9Zd9IyJDLCSelmESY0H/exec";
+
+var QUESTIONS = [
+  {id:1,domain:"NR",standard:"5.NR.1",dok:1,points:1,type:"selected",
+   stem:"In the number 44,400, how does the value of the 4 in the <em>thousands</em> place compare to the value of the 4 in the <em>hundreds</em> place?",
+   choices:["It is 10 times greater.","It is 100 times greater.","It is 1/10 as much.","It is the same value."],
+   correct:0,explanation:"Each place is 10 times the place to its right. Thousands divided by hundreds = 10."},
+  {id:2,domain:"NR",standard:"5.NR.1",dok:2,points:1,type:"selected",
+   stem:"A scientist measures a sample as 5.4 x 10&sup3; milligrams. Which value equals 5.4 x 10&sup3;?",
+   choices:["54","540","5,400","54,000"],correct:2,explanation:"10 cubed = 1,000. Multiply: 5.4 x 1,000 = 5,400."},
+  {id:3,domain:"NR",standard:"5.NR.4",dok:1,points:1,type:"selected",
+   stem:"Which symbol correctly compares 3.072 and 3.07?",
+   choices:["3.072 &lt; 3.07","3.072 = 3.07","3.072 &gt; 3.07","Cannot be compared"],
+   correct:2,explanation:"3.07 = 3.070. In the thousandths place, 2 > 0, so 3.072 > 3.07."},
+  {id:4,domain:"NR",standard:"5.NR.4",dok:2,points:2,type:"multiselect",
+   stem:"A student rounded 4.635 to the nearest hundredth and got 4.64. Select ALL statements that correctly explain the rounding.",
+   choices:["The digit in the thousandths place is 5, so the hundredths digit rounds up.","4.635 is closer to 4.64 than to 4.63 on a number line.","4.635 rounded to the nearest hundredth is 4.60.","The hundredths digit changes from 3 to 4 when rounding."],
+   correct:[0,1,3],explanation:"The thousandths digit (5) rounds the hundredths digit up from 3 to 4, giving 4.64. Choice C is incorrect."},
+  {id:5,domain:"NR",standard:"5.NR.4",dok:2,points:1,type:"selected",
+   stem:"Marco ran two laps. His first lap was 1.48 minutes and his second was 1.7 minutes. What was his total time?",
+   choices:["2.18 minutes","3.18 minutes","2.55 minutes","3.48 minutes"],
+   correct:1,explanation:"Align decimal points: 1.48 + 1.70 = 3.18 minutes."},
+  {id:6,domain:"NR",standard:"5.NR.3",dok:1,points:1,type:"selected",
+   stem:"Which shows the correct order from least to greatest?",
+   choices:["2/3 &lt; 3/5 &lt; 7/10","3/5 &lt; 2/3 &lt; 7/10","7/10 &lt; 2/3 &lt; 3/5","2/3 &lt; 7/10 &lt; 3/5"],
+   correct:1,explanation:"Common denominator of 30: 3/5=18/30, 2/3=20/30, 7/10=21/30. Order: 3/5 < 2/3 < 7/10."},
+  {id:7,domain:"NR",standard:"5.NR.3",dok:2,points:1,type:"selected",
+   stem:"A pitcher holds 3 and 1/3 cups of lemonade. After pouring, 1 and 3/4 cups remain. How much was poured?",
+   choices:["1 and 7/12 cups","2 and 1/12 cups","1 and 5/12 cups","2 and 7/12 cups"],
+   correct:0,explanation:"3 4/12 minus 1 9/12 = 2 16/12 minus 1 9/12 = 1 7/12 cups."},
+  {id:8,domain:"NR",standard:"5.NR.3",dok:2,points:1,type:"selected",
+   stem:"A bag of dog food weighs 1/4 pound per serving. How many pounds are in 7 servings?",
+   choices:["7/4 pounds","1 and 3/4 pounds","Both A and B are correct.","28 pounds"],
+   correct:2,explanation:"7 x 1/4 = 7/4 = 1 and 3/4. Both A and B represent the same value."},
+  {id:9,domain:"NR",standard:"5.NR.3",dok:3,points:2,type:"multiselect",
+   stem:"Without calculating, which products will be LESS than 8? Select ALL that apply.",
+   choices:["8 x 4/3","8 x 5/5","8 x 3/4","8 x 9/8","8 x 2/9"],
+   correct:[2,4],explanation:"Multiplying by a fraction less than 1 gives a product smaller than 8. 3/4 and 2/9 are both less than 1."},
+  {id:10,domain:"NR",standard:"5.NR.3",dok:2,points:1,type:"selected",
+   stem:"A ribbon is 1/3 yard long. It is cut into 4 equal pieces. How long is each piece?",
+   choices:["4/3 yards","1/12 yard","4 yards","1/7 yard"],
+   correct:1,explanation:"(1/3) divided by 4 = 1/3 x 1/4 = 1/12 yard."},
+  {id:11,domain:"NR",standard:"5.NR.2",dok:1,points:1,type:"selected",
+   stem:"What is 234 x 18?",
+   choices:["3,976","4,212","4,182","4,412"],
+   correct:1,explanation:"234 x 8 = 1,872. 234 x 10 = 2,340. Sum = 4,212."},
+  {id:12,domain:"NR",standard:"5.NR.2",dok:2,points:1,type:"selected",
+   stem:"A school orders 1,350 pencils to share equally among 18 classrooms. How many pencils per classroom?",
+   choices:["65","75","70","85"],correct:1,explanation:"1,350 divided by 18 = 75 pencils per classroom."},
+  {id:13,domain:"NR",standard:"5.NR.5",dok:2,points:1,type:"selected",
+   stem:"A store sells 125 items per hour for 6 hours, then 80 items per hour for 2 hours. Which expression shows total items sold?",
+   choices:["(125 + 80) x (6 + 2)","(125 x 6) + (80 x 2)","125 x 6 x 80 x 2","(125 + 6) x (80 + 2)"],
+   correct:1,explanation:"Each rate x time gives items for that period. Add them: (125 x 6) + (80 x 2) = 750 + 160 = 910."},
+  {id:14,domain:"NR",standard:"5.NR.5",dok:3,points:2,type:"dragdrop",
+   stem:"Drag each expression into the correct category based on its value compared to 100.",
+   bank:["5 x 19","4 x 25","120 - 15","6 x 18"],
+   zones:[{label:"Less than 100",answers:["5 x 19"]},{label:"Equal to 100",answers:["4 x 25"]},{label:"Greater than 100",answers:["120 - 15","6 x 18"]}],
+   explanation:"5x19=95 (less). 4x25=100 (equal). 120-15=105 and 6x18=108 (greater)."},
+  {id:15,domain:"PAR",standard:"5.PAR.6",dok:1,points:1,type:"selected",
+   stem:"Pattern A starts at 0 using rule 'add 4.' Pattern B starts at 0 using rule 'add 8.' What is the 4th term of each?",
+   choices:["A: 12, B: 24","A: 16, B: 32","A: 12, B: 32","A: 16, B: 24"],
+   correct:1,explanation:"Pattern A: 0,4,8,12,16. Pattern B: 0,8,16,24,32. 4th terms: A=16, B=32."},
+  {id:16,domain:"PAR",standard:"5.PAR.6",dok:2,points:1,type:"selected",
+   stem:"For patterns using 'add 4' and 'add 8,' what relationship exists between corresponding terms?",
+   choices:["Pattern B terms are always 4 more than Pattern A.","Pattern B terms are always twice Pattern A terms.","Pattern A terms are always twice Pattern B terms.","No predictable relationship."],
+   correct:1,explanation:"Each Pattern B term is exactly twice the corresponding Pattern A term because 8 = 2 x 4."},
+  {id:17,domain:"MDR",standard:"5.MDR.7",dok:2,points:1,type:"selected",
+   stem:"A fish tank holds 3 gallons of water. How many quarts is that? (1 gallon = 4 quarts)",
+   choices:["8 quarts","10 quarts","12 quarts","16 quarts"],
+   correct:2,explanation:"3 gallons x 4 quarts per gallon = 12 quarts."},
+  {id:18,domain:"MDR",standard:"5.MDR.7",dok:2,points:1,type:"selected",
+   stem:"Marisol ran 2.5 kilometers. How many meters did she run? (1 km = 1,000 m)",
+   choices:["250 meters","2,500 meters","25,000 meters","25 meters"],
+   correct:1,explanation:"2.5 km x 1,000 m/km = 2,500 meters."},
+  {id:19,domain:"GSR",standard:"5.GSR.8",dok:2,points:1,type:"dragdrop",
+   stem:"Drag each shape into the correct category.",
+   bank:["Square","Rhombus","Rectangle","Parallelogram"],
+   zones:[{label:"Has 4 right angles",answers:["Square","Rectangle"]},{label:"Has 4 equal sides",answers:["Square","Rhombus"]}],
+   explanation:"Square has 4 right angles AND 4 equal sides. Rectangle has 4 right angles. Rhombus has 4 equal sides."},
+  {id:20,domain:"GSR",standard:"5.GSR.8",dok:2,points:1,type:"selected",
+   stem:"A rectangular box has a base area of 24 square inches and a height of 7 inches. What is its volume?",
+   choices:["31 cubic inches","48 cubic inches","168 cubic inches","192 cubic inches"],
+   correct:2,explanation:"Volume = base area x height = 24 x 7 = 168 cubic inches."}
+];
+
+var state = {
+  studentName: "",
+  period: "",
+  qIndex: 0,
+  answers: {},
+  vocabFlags: []
+};
+
+function showScreen(id) {
+  var screens = document.querySelectorAll('.screen');
+  for (var i = 0; i < screens.length; i++) {
+    screens[i].classList.remove('active');
+  }
+  document.getElementById('screen-' + id).classList.add('active');
+}
+
+function startSim() {
+  var name = document.getElementById('inp-name').value.trim();
+  var period = document.getElementById('inp-period').value;
+  if (!name || !period) {
+    alert("Please enter your name and select your class period.");
+    return;
+  }
+  state.studentName = name;
+  state.period = period;
+  state.qIndex = 0;
+  state.answers = {};
+  state.vocabFlags = [];
+  document.getElementById('tb-student').textContent = name + ' - ' + period;
+  showScreen('questions');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  var q = QUESTIONS[state.qIndex];
+  var isLast = state.qIndex >= QUESTIONS.length - 1;
+
+  document.getElementById('q-domain-tag').textContent = q.domain;
+  document.getElementById('q-domain-tag').className = 'q-tag tag-' + q.domain;
+  document.getElementById('q-dok-tag').textContent = 'DOK ' + q.dok;
+  document.getElementById('q-dok-tag').className = 'q-tag tag-dok' + q.dok;
+  document.getElementById('q-num-label').textContent = 'Item ' + (state.qIndex + 1);
+  document.getElementById('q-stem').innerHTML = q.stem;
+
+  var pct = Math.round((state.qIndex / QUESTIONS.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('tb-qnum').textContent = 'Question ' + (state.qIndex + 1) + ' of ' + QUESTIONS.length;
+
+  var flagged = state.vocabFlags.indexOf(q.id) !== -1;
+  var flagRow = document.getElementById('vocab-flag-row');
+  var flagBox = document.getElementById('flag-checkbox');
+  if (flagged) {
+    flagRow.classList.add('flagged');
+    flagBox.classList.add('flagged');
+  } else {
+    flagRow.classList.remove('flagged');
+    flagBox.classList.remove('flagged');
+  }
+
+  var typeLabels = {selected:"Selected Response",multiselect:"Multi-Select (choose all that apply)",dragdrop:"Drag and Drop"};
+  document.getElementById('q-type-label').textContent = typeLabels[q.type] || "";
+
+  document.getElementById('btn-next').style.display = isLast ? 'none' : '';
+  document.getElementById('btn-submit').style.display = isLast ? '' : 'none';
+
+  var area = document.getElementById('q-answer-area');
+  area.innerHTML = '';
+  if (q.type === 'selected') renderSelected(q, area);
+  else if (q.type === 'multiselect') renderMultiselect(q, area);
+  else if (q.type === 'dragdrop') renderDragDrop(q, area);
+}
+
+function renderSelected(q, area) {
+  var wrap = document.createElement('div');
+  wrap.className = 'choices';
+  var letters = ['A','B','C','D','E'];
+  for (var i = 0; i < q.choices.length; i++) {
+    (function(idx) {
+      var btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.dataset.idx = idx;
+      btn.innerHTML = '<span class="choice-letter">' + letters[idx] + '</span><span>' + q.choices[idx] + '</span>';
+      if (state.answers[q.id] === idx) btn.classList.add('selected');
+      btn.onclick = function() {
+        state.answers[q.id] = idx;
+        var btns = wrap.querySelectorAll('.choice-btn');
+        for (var j = 0; j < btns.length; j++) btns[j].classList.remove('selected');
+        btn.classList.add('selected');
+      };
+      wrap.appendChild(btn);
+    })(i);
+  }
+  area.appendChild(wrap);
+}
+
+function renderMultiselect(q, area) {
+  var hint = document.createElement('div');
+  hint.className = 'multi-hint';
+  hint.textContent = 'Select all answers that apply.';
+  area.appendChild(hint);
+  var wrap = document.createElement('div');
+  wrap.className = 'choices';
+  var letters = ['A','B','C','D','E'];
+  if (!state.answers[q.id]) state.answers[q.id] = [];
+  for (var i = 0; i < q.choices.length; i++) {
+    (function(idx) {
+      var btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.dataset.idx = idx;
+      btn.innerHTML = '<span class="choice-check"></span><span class="choice-letter">' + letters[idx] + '</span><span>' + q.choices[idx] + '</span>';
+      if (state.answers[q.id].indexOf(idx) !== -1) btn.classList.add('selected');
+      btn.onclick = function() {
+        var arr = state.answers[q.id];
+        var pos = arr.indexOf(idx);
+        if (pos !== -1) arr.splice(pos, 1);
+        else arr.push(idx);
+        btn.classList.toggle('selected', arr.indexOf(idx) !== -1);
+      };
+      wrap.appendChild(btn);
+    })(i);
+  }
+  area.appendChild(wrap);
+}
+
+function renderDragDrop(q, area) {
+  if (!state.answers[q.id]) {
+    state.answers[q.id] = {};
+    for (var z = 0; z < q.zones.length; z++) state.answers[q.id][z] = [];
+  }
+  var container = document.createElement('div');
+  container.className = 'dd-container';
+
+  var bank = document.createElement('div');
+  bank.className = 'dd-bank';
+  bank.id = 'dd-bank-' + q.id;
+  bank.innerHTML = '<h4>Word Bank</h4>';
+
+  for (var b = 0; b < q.bank.length; b++) {
+    (function(item) {
+      var inZone = false;
+      for (var z = 0; z < q.zones.length; z++) {
+        if (state.answers[q.id][z].indexOf(item) !== -1) { inZone = true; break; }
+      }
+      var chip = document.createElement('div');
+      chip.className = 'drag-chip';
+      chip.draggable = true;
+      chip.textContent = item;
+      chip.dataset.item = item;
+      if (inZone) chip.style.opacity = '0.3';
+      chip.addEventListener('dragstart', function(e) {
+        e.dataTransfer.setData('text/plain', item);
+      });
+      bank.appendChild(chip);
+    })(q.bank[b]);
+  }
+  container.appendChild(bank);
+
+  var zonesWrap = document.createElement('div');
+  zonesWrap.className = 'dd-targets';
+
+  for (var zi = 0; zi < q.zones.length; zi++) {
+    (function(zoneIdx) {
+      var row = document.createElement('div');
+      row.className = 'dd-target-row';
+      var label = document.createElement('div');
+      label.className = 'dd-label';
+      label.textContent = q.zones[zoneIdx].label;
+      var zoneEl = document.createElement('div');
+      zoneEl.className = 'dd-zone';
+      zoneEl.id = 'zone-' + q.id + '-' + zoneIdx;
+
+      var existing = state.answers[q.id][zoneIdx] || [];
+      for (var e = 0; e < existing.length; e++) {
+        addChip(existing[e], zoneEl, q, zoneIdx);
+      }
+
+      zoneEl.addEventListener('dragover', function(ev) { ev.preventDefault(); zoneEl.classList.add('over'); });
+      zoneEl.addEventListener('dragleave', function() { zoneEl.classList.remove('over'); });
+      zoneEl.addEventListener('drop', function(ev) {
+        ev.preventDefault();
+        zoneEl.classList.remove('over');
+        var item = ev.dataTransfer.getData('text/plain');
+        for (var z = 0; z < q.zones.length; z++) {
+          var idx = state.answers[q.id][z].indexOf(item);
+          if (idx !== -1) state.answers[q.id][z].splice(idx, 1);
+        }
+        if (state.answers[q.id][zoneIdx].indexOf(item) === -1) {
+          state.answers[q.id][zoneIdx].push(item);
+        }
+        refreshDragDrop(q);
+      });
+
+      row.appendChild(label);
+      row.appendChild(zoneEl);
+      zonesWrap.appendChild(row);
+    })(zi);
+  }
+
+  container.appendChild(zonesWrap);
+  area.appendChild(container);
+}
+
+function addChip(item, zoneEl, q, zoneIdx) {
+  var chip = document.createElement('div');
+  chip.className = 'drag-chip in-zone';
+  chip.draggable = true;
+  chip.textContent = item;
+  chip.dataset.item = item;
+  chip.addEventListener('dragstart', function(e) {
+    e.dataTransfer.setData('text/plain', item);
+  });
+  chip.addEventListener('dblclick', function() {
+    var idx = state.answers[q.id][zoneIdx].indexOf(item);
+    if (idx !== -1) state.answers[q.id][zoneIdx].splice(idx, 1);
+    refreshDragDrop(q);
+  });
+  zoneEl.appendChild(chip);
+}
+
+function refreshDragDrop(q) {
+  var area = document.getElementById('q-answer-area');
+  area.innerHTML = '';
+  renderDragDrop(q, area);
+}
+
+function toggleVocabFlag() {
+  var q = QUESTIONS[state.qIndex];
+  var idx = state.vocabFlags.indexOf(q.id);
+  var flagRow = document.getElementById('vocab-flag-row');
+  var flagBox = document.getElementById('flag-checkbox');
+  if (idx !== -1) {
+    state.vocabFlags.splice(idx, 1);
+    flagRow.classList.remove('flagged');
+    flagBox.classList.remove('flagged');
+  } else {
+    state.vocabFlags.push(q.id);
+    flagRow.classList.add('flagged');
+    flagBox.classList.add('flagged');
+  }
+}
+
+function nextQuestion() {
+  if (state.qIndex < QUESTIONS.length - 1) {
+    state.qIndex++;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+}
+
+function submitSim() {
+  var pointsEarned = 0;
+  var pointsPossible = 0;
+  var correctItems = [];
+  var incorrectItems = [];
+  var domainPoints = {NR:{e:0,p:0},PAR:{e:0,p:0},MDR:{e:0,p:0},GSR:{e:0,p:0}};
+
+  for (var i = 0; i < QUESTIONS.length; i++) {
+    var q = QUESTIONS[i];
+    pointsPossible += q.points;
+    domainPoints[q.domain].p += q.points;
+    var correct = false;
+
+    if (q.type === 'selected') {
+      correct = state.answers[q.id] === q.correct;
+    } else if (q.type === 'multiselect') {
+      var sel = state.answers[q.id] || [];
+      var exp = q.correct;
+      if (sel.length === exp.length) {
+        correct = true;
+        for (var j = 0; j < exp.length; j++) {
+          if (sel.indexOf(exp[j]) === -1) { correct = false; break; }
+        }
+      }
+    } else if (q.type === 'dragdrop') {
+      correct = true;
+      var ans = state.answers[q.id] || {};
+      for (var z = 0; z < q.zones.length; z++) {
+        var placed = ans[z] || [];
+        var expected = q.zones[z].answers;
+        if (placed.length !== expected.length) { correct = false; break; }
+        for (var k = 0; k < expected.length; k++) {
+          if (placed.indexOf(expected[k]) === -1) { correct = false; break; }
+        }
+      }
+    }
+
+    if (correct) {
+      pointsEarned += q.points;
+      domainPoints[q.domain].e += q.points;
+      correctItems.push(q.id);
+    } else {
+      incorrectItems.push(q.id);
+    }
+  }
+
+  var overallScore = Math.round((pointsEarned / pointsPossible) * 100);
+  var domainPcts = {
+    NR:  domainPoints.NR.p  ? Math.round((domainPoints.NR.e  / domainPoints.NR.p)  * 100) : 0,
+    PAR: domainPoints.PAR.p ? Math.round((domainPoints.PAR.e / domainPoints.PAR.p) * 100) : 0,
+    MDR: domainPoints.MDR.p ? Math.round((domainPoints.MDR.e / domainPoints.MDR.p) * 100) : 0,
+    GSR: domainPoints.GSR.p ? Math.round((domainPoints.GSR.e / domainPoints.GSR.p) * 100) : 0
+  };
+
+  var level = "Beginning Learner";
+  if (overallScore >= 85) level = "Distinguished Learner";
+  else if (overallScore >= 70) level = "Proficient Learner";
+  else if (overallScore >= 50) level = "Developing Learner";
+
+  showResults(overallScore, pointsEarned, pointsPossible, level, domainPcts, correctItems, incorrectItems);
+
+  var payload = {
+    studentName: state.studentName,
+    period: state.period,
+    overallScore: overallScore,
+    pointsEarned: pointsEarned,
+    pointsPossible: pointsPossible,
+    achievementLevel: level,
+    domains: domainPcts,
+    correctItems: correctItems,
+    incorrectItems: incorrectItems,
+    vocabFlaggedItems: state.vocabFlags
+  };
+
+  try {
+    var iframe = document.createElement('iframe');
+    iframe.name = 'submit-frame';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = SCRIPT_URL;
+    form.target = 'submit-frame';
+    var input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = 'payload';
+    input.value = JSON.stringify(payload);
+    form.appendChild(input);
+    document.body.appendChild(form);
+    form.submit();
+    setTimeout(function() {
+      var el = document.getElementById('submit-status');
+      if (el) { el.textContent = "Results submitted to your teacher!"; el.className = "submit-status success"; }
+    }, 3000);
+  } catch(err) {
+    var el = document.getElementById('submit-status');
+    if (el) { el.textContent = "Could not submit. Please let your teacher know."; el.className = "submit-status error"; }
+  }
+}
+
+function showResults(pct, earned, possible, level, domains, correct, incorrect) {
+  showScreen('results');
+  document.getElementById('res-name').textContent = state.studentName + ' - ' + state.period;
+  document.getElementById('res-score').textContent = pct + '%';
+
+  var levelColors = {
+    "Distinguished Learner":{bg:"#1A6B3A"},
+    "Proficient Learner":{bg:"#2563A8"},
+    "Developing Learner":{bg:"#C8860A"},
+    "Beginning Learner":{bg:"#B85C00"}
+  };
+  var lc = levelColors[level] || {bg:"#888"};
+  var badge = document.getElementById('res-level');
+  badge.textContent = level;
+  badge.style.background = lc.bg;
+  badge.style.color = "white";
+
+  var domainInfo = {
+    NR:{label:"Numerical Reasoning",fill:"#D6E4F7",color:"#1A3A6B"},
+    PAR:{label:"Patterning & Algebraic",fill:"#EDE3F7",color:"#5B2D8E"},
+    MDR:{label:"Measurement & Data",fill:"#FEF3CC",color:"#C8860A"},
+    GSR:{label:"Geometric & Spatial",fill:"#FDE9D4",color:"#B85C00"}
+  };
+  var grid = document.getElementById('domain-grid');
+  grid.innerHTML = '';
+  var keys = ['NR','PAR','MDR','GSR'];
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var info = domainInfo[key];
+    var tile = document.createElement('div');
+    tile.className = 'domain-tile';
+    tile.style.background = info.fill;
+    tile.innerHTML = '<div class="d-name" style="color:' + info.color + '">' + info.label + '</div>' +
+      '<div class="d-score" style="color:' + info.color + '">' + domains[key] + '%</div>' +
+      '<div class="d-label">Domain Score</div>';
+    grid.appendChild(tile);
+  }
+
+  var flagCount = state.vocabFlags.length;
+  var flagList = state.vocabFlags.map(function(id) { return 'Item ' + id; }).join(', ');
+  document.getElementById('vocab-summary').innerHTML = '<h4>Vocabulary Flags: ' + flagCount + ' item(s) flagged</h4>' +
+    '<p>' + (flagCount > 0 ? 'You flagged ' + flagList + '. Your teacher will use this information.' : 'You did not flag any vocabulary barriers.') + '</p>';
+
+  var aldMessages = {
+    "Distinguished Learner":"You demonstrated advanced proficiency across Grade 5 math standards. You are well-prepared for 6th grade.",
+    "Proficient Learner":"You demonstrated solid grade-level proficiency. Review any flagged vocabulary terms and revisit domains below 70%.",
+    "Developing Learner":"You showed partial understanding. Focus on Numerical Reasoning and prioritize vocabulary from flagged items.",
+    "Beginning Learner":"You are working toward grade-level proficiency. Focus on foundational skills and build your math vocabulary first."
+  };
+  document.getElementById('ald-box').innerHTML = '<h4>Achievement Level: ' + level + '</h4><p>' + aldMessages[level] + '</p>';
+  document.getElementById('submit-status').textContent = "Submitting your results...";
+}
+
+function retake() {
+  state.qIndex = 0;
+  state.answers = {};
+  state.vocabFlags = [];
+  showScreen('questions');
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+// Wire up buttons — no inline onclick needed
+document.getElementById('btn-start-login').addEventListener('click', startSim);
+document.getElementById('btn-next').addEventListener('click', nextQuestion);
+document.getElementById('btn-submit').addEventListener('click', submitSim);
+document.getElementById('btn-retake').addEventListener('click', retake);
+document.getElementById('vocab-flag-row').addEventListener('click', toggleVocabFlag);
+</script>
+</body>
+</html>
